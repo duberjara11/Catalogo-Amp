@@ -1,0 +1,98 @@
+================================================================================
+          INSTRUCCIONES PARA CREAR LA BASE DE DATOS EN MONGODB ATLAS
+================================================================================
+
+BASE DE DATOS: Catalogo
+COLECCIONES A CREAR: users, categories, products
+
+================================================================================
+                              PASO 1: CREAR COLECCIÓN "users"
+================================================================================
+
+1. En MongoDB Atlas, ve a "Browse Collections"
+2. Click en "Create Database" o "+ Create Collection"
+3. Database name: Catalogo
+4. Collection name: users
+5. Click en "Create"
+6. Una vez creada, click en "INSERT DOCUMENT"
+7. Cambia a vista JSON (icono {})
+8. Copia y pega el contenido del archivo: 01_users.json
+9. Click en "Insert"
+
+CREDENCIALES DEL ADMIN:
+- Email: admin@medellinclothing.com  
+- Password: Admin123!
+- (La contraseña ya está encriptada en el JSON)
+
+================================================================================
+                           PASO 2: CREAR COLECCIÓN "categories"
+================================================================================
+
+1. En la base de datos "Catalogo", click en "+ Create Collection"
+2. Collection name: categories
+3. Click en "Create"
+4. Click en "INSERT DOCUMENT"
+5. Cambia a vista JSON
+6. Copia el contenido de: 02_categories.json
+7. Click en "Insert"
+
+Esto creará las 27 categorías del catálogo.
+
+================================================================================
+                           PASO 3: CREAR COLECCIÓN "products"
+================================================================================
+
+1. En la base de datos "Catalogo", click en "+ Create Collection"
+2. Collection name: products
+3. Click en "Create"
+
+NOTA: Los productos de ejemplo (03_products_ejemplo.json) requieren los IDs 
+reales de las categorías. Puedes:
+
+OPCIÓN A - Agregar productos desde el panel admin de tu aplicación (RECOMENDADO)
+OPCIÓN B - Copiar los IDs de las categorías y reemplazarlos en el JSON
+
+================================================================================
+                      PASO 4: CONFIGURAR TU APLICACIÓN
+================================================================================
+
+1. Copia tu connection string de MongoDB Atlas:
+   - Click en "Connect" en tu cluster
+   - Selecciona "Connect your application"
+   - Copia el string
+
+2. Crea archivo .env.local en la raíz de tu proyecto con:
+
+MONGODB_URI=mongodb+srv://USUARIO:PASSWORD@cluster0.xxxxx.mongodb.net/Catalogo?retryWrites=true&w=majority
+NEXTAUTH_SECRET=clave-secreta-de-32-caracteres-minimo
+NEXTAUTH_URL=http://localhost:3000
+NEXT_PUBLIC_WHATSAPP_NUMBER=573001234567
+
+3. Reinicia tu servidor de desarrollo:
+   npm run dev
+
+================================================================================
+                           RESUMEN DE COLECCIONES
+================================================================================
+
+┌─────────────┬────────────────────────────────────────────────────┐
+│ Colección   │ Descripción                                        │
+├─────────────┼────────────────────────────────────────────────────┤
+│ users       │ Usuarios administradores (1 documento inicial)     │
+│ categories  │ Categorías del catálogo (27 documentos)            │
+│ products    │ Productos del catálogo (agregar desde admin)       │
+└─────────────┴────────────────────────────────────────────────────┘
+
+================================================================================
+                                  ¡LISTO!
+================================================================================
+
+Una vez configurado, accede a:
+- Catálogo: http://localhost:3000
+- Panel Admin: http://localhost:3000/admin/login
+
+Credenciales:
+- Email: admin@medellinclothing.com
+- Password: Admin123!
+
+================================================================================

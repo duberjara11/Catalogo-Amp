@@ -1,0 +1,74 @@
+================================================================================
+               REFERENCIA DE IDs DE CATEGORÍAS - MEDELLIN CLOTHING
+================================================================================
+
+Usa estos IDs para crear productos en MongoDB Atlas.
+Los IDs ya están configurados en los archivos JSON.
+
+================================================================================
+                              TABLA DE IDs
+================================================================================
+
+| #  | CATEGORÍA       | ObjectId                      | SLUG           |
+|----|-----------------|-------------------------------|----------------|
+| 1  | Bolsos          | 679e0001a1b2c3d4e5f60001      | bolsos         |
+| 2  | Boxers          | 679e0001a1b2c3d4e5f60002      | boxers         |
+| 3  | Buzos           | 679e0001a1b2c3d4e5f60003      | buzos          |
+| 4  | Camisetas       | 679e0001a1b2c3d4e5f60004      | camisetas      |
+| 5  | Canguros        | 679e0001a1b2c3d4e5f60005      | canguros       |
+| 6  | Chaquetas       | 679e0001a1b2c3d4e5f60006      | chaquetas      |
+| 7  | Conjuntos       | 679e0001a1b2c3d4e5f60007      | conjuntos      |
+| 8  | Correas         | 679e0001a1b2c3d4e5f60008      | correas        |
+| 9  | Gafas           | 679e0001a1b2c3d4e5f60009      | gafas          |
+| 10 | Gorras          | 679e0001a1b2c3d4e5f6000a      | gorras         |
+| 11 | Guantes         | 679e0001a1b2c3d4e5f6000b      | guantes        |
+| 12 | Jeans           | 679e0001a1b2c3d4e5f6000c      | jeans          |
+| 13 | Jeans Premium   | 679e0001a1b2c3d4e5f6000d      | jeans-premium  |
+| 14 | Jersys          | 679e0001a1b2c3d4e5f6000e      | jersys         |
+| 15 | Jogger Drill    | 679e0001a1b2c3d4e5f6000f      | jogger-drill   |
+| 16 | Medias          | 679e0001a1b2c3d4e5f60010      | medias         |
+| 17 | Mochos Drill    | 679e0001a1b2c3d4e5f60011      | mochos-drill   |
+| 18 | Pantalon Cargo  | 679e0001a1b2c3d4e5f60012      | pantalon-cargo |
+| 19 | Pantalonetas    | 679e0001a1b2c3d4e5f60013      | pantalonetas   |
+| 20 | Petos           | 679e0001a1b2c3d4e5f60014      | petos          |
+| 21 | Porta Gorras    | 679e0001a1b2c3d4e5f60015      | porta-gorras   |
+| 22 | Sandalias       | 679e0001a1b2c3d4e5f60016      | sandalias      |
+| 23 | Sudaderas       | 679e0001a1b2c3d4e5f60017      | sudaderas      |
+| 24 | Tenis           | 679e0001a1b2c3d4e5f60018      | tenis          |
+| 25 | Tenis Guayos    | 679e0001a1b2c3d4e5f60019      | tenis-guayos   |
+| 26 | Tipo Polo       | 679e0001a1b2c3d4e5f6001a      | tipo-polo      |
+| 27 | Tulas           | 679e0001a1b2c3d4e5f6001b      | tulas          |
+
+================================================================================
+                    EJEMPLO DE PRODUCTO CON CATEGORY ID
+================================================================================
+
+Para crear un producto de "Buzos", usa:
+
+{
+  "name": "Mi Producto",
+  "slug": "mi-producto-123",
+  "price": 80000,
+  "description": "Descripción del producto",
+  "images": ["/images/placeholder-product.jpg"],
+  "category": { "$oid": "679e0001a1b2c3d4e5f60003" },
+  "sizes": ["S", "M", "L"],
+  "colors": ["Negro"],
+  "inStock": true,
+  "stockQuantity": 10,
+  "isFeatured": false,
+  "isActive": true,
+  "tags": ["buzo"]
+}
+
+================================================================================
+                         IDs USADOS EN PRODUCTOS EJEMPLO
+================================================================================
+
+• Buzo Oversize Negro      → Buzos      → 679e0001a1b2c3d4e5f60003
+• Jean Cargo Negro         → Jeans      → 679e0001a1b2c3d4e5f6000c
+• Gorra Plana Negra        → Gorras     → 679e0001a1b2c3d4e5f6000a
+• Camiseta Oversize        → Camisetas  → 679e0001a1b2c3d4e5f60004
+• Tenis Urban White        → Tenis      → 679e0001a1b2c3d4e5f60018
+
+================================================================================

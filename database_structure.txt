@@ -1,0 +1,542 @@
+================================================================================
+                    BASE DE DATOS - CATÁLOGO MEDELLIN CLOTHING
+                              MongoDB + Mongoose
+================================================================================
+
+================================================================================
+                            1. COLECCIÓN: USERS
+================================================================================
+
+Descripción: Almacena los usuarios administradores del sistema
+Nombre en MongoDB: users
+
+ESTRUCTURA DEL DOCUMENTO:
+-------------------------
+{
+  "_id": ObjectId (auto-generado),
+  "email": String (único, requerido, lowercase),
+  "password": String (requerido, encriptado con bcrypt, mín 6 caracteres),
+  "name": String (requerido),
+  "role": String (enum: "admin" | "user", default: "user"),
+  "isActive": Boolean (default: true),
+  "createdAt": Date (auto),
+  "updatedAt": Date (auto)
+}
+
+DATOS INICIALES (SEED):
+-----------------------
+{
+  "email": "admin@medellinclothing.com",
+  "password": "Admin123!", // Se encriptará automáticamente
+  "name": "Administrador",
+  "role": "admin",
+  "isActive": true
+}
+
+VALIDACIONES:
+- Email debe ser único
+- Password mínimo 6 caracteres
+- Password se encripta con bcrypt (salt: 12) antes de guardar
+
+
+================================================================================
+                          2. COLECCIÓN: CATEGORIES
+================================================================================
+
+Descripción: Almacena las categorías de productos del catálogo
+Nombre en MongoDB: categories
+
+ESTRUCTURA DEL DOCUMENTO:
+-------------------------
+{
+  "_id": ObjectId (auto-generado),
+  "name": String (requerido, máx 50 caracteres),
+  "slug": String (requerido, único, lowercase),
+  "image": String (default: "/images/placeholder-category.jpg"),
+  "description": String (opcional, máx 200 caracteres),
+  "order": Number (default: 0),
+  "isActive": Boolean (default: true),
+  "createdAt": Date (auto),
+  "updatedAt": Date (auto)
+}
+
+ÍNDICES:
+- { slug: 1 } - Para búsquedas por URL
+- { isActive: 1, order: 1 } - Para listar categorías activas ordenadas
+
+DATOS INICIALES (27 CATEGORÍAS):
+--------------------------------
+[
+  {
+    "name": "Bolsos",
+    "slug": "bolsos",
+    "image": "/images/categories/bolsos.jpg",
+    "description": "Bolsos y morrales streetwear",
+    "order": 1,
+    "isActive": true
+  },
+  {
+    "name": "Boxers",
+    "slug": "boxers",
+    "image": "/images/categories/boxers.jpg",
+    "description": "Ropa interior masculina",
+    "order": 2,
+    "isActive": true
+  },
+  {
+    "name": "Buzos",
+    "slug": "buzos",
+    "image": "/images/categories/buzos.jpg",
+    "description": "Buzos y hoodies streetwear",
+    "order": 3,
+    "isActive": true
+  },
+  {
+    "name": "Camisetas",
+    "slug": "camisetas",
+    "image": "/images/categories/camisetas.jpg",
+    "description": "Camisetas y t-shirts",
+    "order": 4,
+    "isActive": true
+  },
+  {
+    "name": "Canguros",
+    "slug": "canguros",
+    "image": "/images/categories/canguros.jpg",
+    "description": "Canguros y riñoneras",
+    "order": 5,
+    "isActive": true
+  },
+  {
+    "name": "Chaquetas",
+    "slug": "chaquetas",
+    "image": "/images/categories/chaquetas.jpg",
+    "description": "Chaquetas y jackets",
+    "order": 6,
+    "isActive": true
+  },
+  {
+    "name": "Conjuntos",
+    "slug": "conjuntos",
+    "image": "/images/categories/conjuntos.jpg",
+    "description": "Conjuntos completos",
+    "order": 7,
+    "isActive": true
+  },
+  {
+    "name": "Correas",
+    "slug": "correas",
+    "image": "/images/categories/correas.jpg",
+    "description": "Correas y cinturones",
+    "order": 8,
+    "isActive": true
+  },
+  {
+    "name": "Gafas",
+    "slug": "gafas",
+    "image": "/images/categories/gafas.jpg",
+    "description": "Gafas de sol y lentes",
+    "order": 9,
+    "isActive": true
+  },
+  {
+    "name": "Gorras",
+    "slug": "gorras",
+    "image": "/images/categories/gorras.jpg",
+    "description": "Gorras y cachuchas",
+    "order": 10,
+    "isActive": true
+  },
+  {
+    "name": "Guantes",
+    "slug": "guantes",
+    "image": "/images/categories/guantes.jpg",
+    "description": "Guantes streetwear",
+    "order": 11,
+    "isActive": true
+  },
+  {
+    "name": "Jeans",
+    "slug": "jeans",
+    "image": "/images/categories/jeans.jpg",
+    "description": "Jeans y pantalones de mezclilla",
+    "order": 12,
+    "isActive": true
+  },
+  {
+    "name": "Jeans Premium",
+    "slug": "jeans-premium",
+    "image": "/images/categories/jeans-premium.jpg",
+    "description": "Jeans de alta calidad premium",
+    "order": 13,
+    "isActive": true
+  },
+  {
+    "name": "Jersys",
+    "slug": "jersys",
+    "image": "/images/categories/jersys.jpg",
+    "description": "Jerseys deportivos",
+    "order": 14,
+    "isActive": true
+  },
+  {
+    "name": "Jogger Drill",
+    "slug": "jogger-drill",
+    "image": "/images/categories/jogger-drill.jpg",
+    "description": "Joggers estilo drill",
+    "order": 15,
+    "isActive": true
+  },
+  {
+    "name": "Medias",
+    "slug": "medias",
+    "image": "/images/categories/medias.jpg",
+    "description": "Medias y calcetines",
+    "order": 16,
+    "isActive": true
+  },
+  {
+    "name": "Mochos Drill",
+    "slug": "mochos-drill",
+    "image": "/images/categories/mochos-drill.jpg",
+    "description": "Shorts estilo drill",
+    "order": 17,
+    "isActive": true
+  },
+  {
+    "name": "Pantalón Cargo",
+    "slug": "pantalon-cargo",
+    "image": "/images/categories/pantalon-cargo.jpg",
+    "description": "Pantalones cargo streetwear",
+    "order": 18,
+    "isActive": true
+  },
+  {
+    "name": "Pantalonetas",
+    "slug": "pantalonetas",
+    "image": "/images/categories/pantalonetas.jpg",
+    "description": "Pantalonetas y shorts",
+    "order": 19,
+    "isActive": true
+  },
+  {
+    "name": "Petos",
+    "slug": "petos",
+    "image": "/images/categories/petos.jpg",
+    "description": "Petos y overoles",
+    "order": 20,
+    "isActive": true
+  },
+  {
+    "name": "Porta Gorras",
+    "slug": "porta-gorras",
+    "image": "/images/categories/porta-gorras.jpg",
+    "description": "Organizadores de gorras",
+    "order": 21,
+    "isActive": true
+  },
+  {
+    "name": "Sandalias",
+    "slug": "sandalias",
+    "image": "/images/categories/sandalias.jpg",
+    "description": "Sandalias y slides",
+    "order": 22,
+    "isActive": true
+  },
+  {
+    "name": "Sudaderas",
+    "slug": "sudaderas",
+    "image": "/images/categories/sudaderas.jpg",
+    "description": "Sudaderas y pants",
+    "order": 23,
+    "isActive": true
+  },
+  {
+    "name": "Tenis",
+    "slug": "tenis",
+    "image": "/images/categories/tenis.jpg",
+    "description": "Tenis y zapatillas",
+    "order": 24,
+    "isActive": true
+  },
+  {
+    "name": "Tenis Guayos",
+    "slug": "tenis-guayos",
+    "image": "/images/categories/tenis-guayos.jpg",
+    "description": "Tenis tipo guayos",
+    "order": 25,
+    "isActive": true
+  },
+  {
+    "name": "Tipo Polo",
+    "slug": "tipo-polo",
+    "image": "/images/categories/tipo-polo.jpg",
+    "description": "Camisetas tipo polo",
+    "order": 26,
+    "isActive": true
+  },
+  {
+    "name": "Tulas",
+    "slug": "tulas",
+    "image": "/images/categories/tulas.jpg",
+    "description": "Tulas y bolsas deportivas",
+    "order": 27,
+    "isActive": true
+  }
+]
+
+
+================================================================================
+                          3. COLECCIÓN: PRODUCTS
+================================================================================
+
+Descripción: Almacena todos los productos del catálogo
+Nombre en MongoDB: products
+
+ESTRUCTURA DEL DOCUMENTO:
+-------------------------
+{
+  "_id": ObjectId (auto-generado),
+  "name": String (requerido, máx 100 caracteres),
+  "slug": String (único, auto-generado),
+  "price": Number (requerido, mín 0),
+  "originalPrice": Number (opcional, para mostrar descuentos),
+  "description": String (requerido, máx 1000 caracteres),
+  "images": [String] (array de URLs, máx 10 imágenes),
+  "category": ObjectId (referencia a categories, requerido),
+  "sizes": [String] (array de tallas disponibles),
+  "colors": [String] (array de colores disponibles),
+  "inStock": Boolean (default: true),
+  "stockQuantity": Number (default: 0, mín 0),
+  "isFeatured": Boolean (default: false, productos destacados),
+  "isActive": Boolean (default: true, visible en catálogo),
+  "tags": [String] (etiquetas para búsqueda),
+  "googleDriveId": String (opcional, para sincronización),
+  "googleDriveFolderId": String (opcional, carpeta en Drive),
+  "createdAt": Date (auto),
+  "updatedAt": Date (auto)
+}
+
+ÍNDICES:
+- { category: 1, isActive: 1 } - Productos por categoría
+- { slug: 1 } - Búsqueda por URL
+- { isFeatured: 1, isActive: 1 } - Productos destacados
+- { isActive: 1, createdAt: -1 } - Productos recientes
+- { name: 'text', description: 'text', tags: 'text' } - Búsqueda de texto
+- { googleDriveId: 1 } (sparse) - Sincronización con Drive
+
+TALLAS DISPONIBLES EN EL SISTEMA:
+---------------------------------
+['XS', 'S', 'M', 'L', 'XL', 'XXL', '28', '30', '32', '34', '36', '38', '40', '42']
+
+DATOS DE EJEMPLO (PRODUCTOS):
+-----------------------------
+[
+  {
+    "name": "Buzo Oversize Negro",
+    "price": 89000,
+    "originalPrice": 110000,
+    "description": "Buzo oversize streetwear color negro con estampado frontal. Material: Algodón premium 100%",
+    "images": ["/images/products/buzo-negro-1.jpg", "/images/products/buzo-negro-2.jpg"],
+    "category": "<ObjectId de Buzos>",
+    "sizes": ["S", "M", "L", "XL"],
+    "colors": ["Negro", "Gris"],
+    "inStock": true,
+    "stockQuantity": 25,
+    "isFeatured": true,
+    "isActive": true,
+    "tags": ["buzo", "oversize", "negro", "streetwear"]
+  },
+  {
+    "name": "Jean Cargo Negro",
+    "price": 125000,
+    "originalPrice": 150000,
+    "description": "Jean cargo con múltiples bolsillos estilo streetwear. Material: Denim premium",
+    "images": ["/images/products/jean-cargo-1.jpg"],
+    "category": "<ObjectId de Jeans>",
+    "sizes": ["28", "30", "32", "34", "36"],
+    "colors": ["Negro", "Azul Oscuro"],
+    "inStock": true,
+    "stockQuantity": 15,
+    "isFeatured": true,
+    "isActive": true,
+    "tags": ["jean", "cargo", "denim", "streetwear"]
+  },
+  {
+    "name": "Gorra Plana Negra",
+    "price": 45000,
+    "description": "Gorra plana snapback con bordado. Ajustable",
+    "images": ["/images/products/gorra-1.jpg"],
+    "category": "<ObjectId de Gorras>",
+    "sizes": ["Única"],
+    "colors": ["Negro", "Blanco", "Rojo"],
+    "inStock": true,
+    "stockQuantity": 50,
+    "isFeatured": false,
+    "isActive": true,
+    "tags": ["gorra", "snapback", "accesorio"]
+  },
+  {
+    "name": "Tenis Urban White",
+    "price": 185000,
+    "originalPrice": 220000,
+    "description": "Tenis urbanos blancos estilo casual. Suela de goma antideslizante",
+    "images": ["/images/products/tenis-white-1.jpg", "/images/products/tenis-white-2.jpg"],
+    "category": "<ObjectId de Tenis>",
+    "sizes": ["38", "39", "40", "41", "42", "43", "44"],
+    "colors": ["Blanco", "Negro"],
+    "inStock": true,
+    "stockQuantity": 20,
+    "isFeatured": true,
+    "isActive": true,
+    "tags": ["tenis", "zapatillas", "urbano", "blanco"]
+  },
+  {
+    "name": "Camiseta Oversize Estampada",
+    "price": 55000,
+    "description": "Camiseta oversize con estampado gráfico frontal. 100% algodón",
+    "images": ["/images/products/camiseta-1.jpg"],
+    "category": "<ObjectId de Camisetas>",
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "colors": ["Negro", "Blanco", "Gris"],
+    "inStock": true,
+    "stockQuantity": 40,
+    "isFeatured": false,
+    "isActive": true,
+    "tags": ["camiseta", "oversize", "estampado", "algodón"]
+  }
+]
+
+
+================================================================================
+                    4. FUNCIONALIDADES DEL PANEL ADMIN
+================================================================================
+
+CAMPOS EDITABLES POR PRODUCTO EN EL ADMIN:
+------------------------------------------
+✅ name - Nombre del producto
+✅ price - Precio actual
+✅ originalPrice - Precio original (para descuentos)
+✅ description - Descripción detallada
+✅ images - Galería de imágenes (hasta 10)
+✅ category - Categoría (dropdown)
+✅ sizes - Tallas disponibles (multiselect)
+✅ colors - Colores disponibles (multiselect/input)
+✅ inStock - Disponibilidad
+✅ stockQuantity - Cantidad en inventario
+✅ isFeatured - Marcar como destacado
+✅ isActive - Publicar/Ocultar producto
+✅ tags - Etiquetas de búsqueda
+
+CAMPOS EDITABLES POR CATEGORÍA EN EL ADMIN:
+-------------------------------------------
+✅ name - Nombre de la categoría
+✅ slug - URL amigable
+✅ image - Imagen de portada
+✅ description - Descripción
+✅ order - Orden de aparición
+✅ isActive - Activar/Desactivar categoría
+
+
+================================================================================
+                      5. ARCHIVO DE VARIABLES DE ENTORNO
+================================================================================
+
+Crear archivo: .env.local
+-------------------------
+
+# MongoDB
+MONGODB_URI=mongodb+srv://<usuario>:<password>@<cluster>.mongodb.net/catalogo_medellin?retryWrites=true&w=majority
+
+# NextAuth
+NEXTAUTH_SECRET=tu-secreto-super-seguro-aqui-minimo-32-caracteres
+NEXTAUTH_URL=http://localhost:3000
+
+# WhatsApp
+NEXT_PUBLIC_WHATSAPP_NUMBER=573001234567
+
+# Cloudinary (para imágenes)
+CLOUDINARY_CLOUD_NAME=tu-cloud-name
+CLOUDINARY_API_KEY=tu-api-key
+CLOUDINARY_API_SECRET=tu-api-secret
+NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=tu-cloud-name
+
+# Google Drive (opcional, preparado para futuro)
+GOOGLE_DRIVE_CLIENT_ID=
+GOOGLE_DRIVE_CLIENT_SECRET=
+GOOGLE_DRIVE_FOLDER_ID=
+
+
+================================================================================
+                          6. SCRIPT DE SEED (seed.ts)
+================================================================================
+
+Ubicación: scripts/seed.ts
+Comando para ejecutar: npm run seed
+
+Este script debe:
+1. Conectar a MongoDB
+2. Eliminar datos existentes (opcional)
+3. Crear usuario administrador
+4. Crear las 27 categorías
+5. Crear productos de ejemplo
+
+Ver archivo: scripts/seed.ts para implementación
+
+
+================================================================================
+                      7. ESTRUCTURA DE RUTAS API
+================================================================================
+
+POST   /api/auth          - Login de administrador
+GET    /api/categories    - Obtener todas las categorías
+POST   /api/categories    - Crear categoría (admin)
+GET    /api/products      - Obtener productos (con filtros)
+POST   /api/products      - Crear producto (admin)
+GET    /api/products/[id] - Obtener producto por ID
+PUT    /api/products/[id] - Actualizar producto (admin)
+DELETE /api/products/[id] - Eliminar producto (admin)
+POST   /api/upload        - Subir imágenes a Cloudinary
+
+
+================================================================================
+                        8. COMANDOS ÚTILES
+================================================================================
+
+# Instalar dependencias
+npm install
+
+# Iniciar en desarrollo
+npm run dev
+
+# Poblar base de datos con datos iniciales
+npm run seed
+
+# Construir para producción
+npm run build
+
+# Iniciar en producción
+npm start
+
+
+================================================================================
+                      9. CONEXIÓN A MONGODB ATLAS
+================================================================================
+
+PASOS PARA CONFIGURAR:
+1. Ir a https://cloud.mongodb.com
+2. Crear cuenta o iniciar sesión
+3. Crear un cluster (el gratuito M0 es suficiente)
+4. En "Database Access" crear usuario con password
+5. En "Network Access" agregar IP 0.0.0.0/0 (o tu IP específica)
+6. En "Connect" obtener el connection string
+7. Reemplazar <password> con tu contraseña
+8. Agregar nombre de base de datos después del / final
+
+Ejemplo:
+mongodb+srv://admin:MiPassword123@cluster0.xxxxx.mongodb.net/catalogo_medellin?retryWrites=true&w=majority
+
+
+================================================================================
+                              FIN DEL DOCUMENTO
+================================================================================

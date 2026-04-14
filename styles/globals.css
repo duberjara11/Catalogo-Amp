@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #434343;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #515151;
+}
+
+/* Selection */
+::selection {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+/* Base Styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-dark-950 text-white antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  /* Remove autofill styles */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-text-fill-color: white;
+    -webkit-box-shadow: 0 0 0px 1000px #383838 inset;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+}
+
+/* Component Styles */
+@layer components {
+  /* Button Variants */
+  .btn-primary {
+    @apply py-3 px-6 bg-white text-dark-900 font-bold rounded-xl 
+           hover:bg-dark-100 transition-all duration-300 
+           hover:scale-105 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply py-3 px-6 bg-dark-800 text-white font-semibold rounded-xl 
+           border border-dark-700 hover:bg-dark-700 transition-all duration-300;
+  }
+
+  .btn-outline {
+    @apply py-3 px-6 bg-transparent text-white font-semibold rounded-xl 
+           border-2 border-white hover:bg-white hover:text-dark-900 
+           transition-all duration-300;
+  }
+
+  /* Card Styles */
+  .card {
+    @apply bg-dark-900 rounded-2xl border border-dark-800 
+           hover:border-dark-700 transition-all duration-300;
+  }
+
+  /* Input Styles */
+  .input {
+    @apply w-full px-4 py-3 bg-dark-800 border border-dark-700 
+           rounded-xl text-white placeholder-dark-500 
+           focus:outline-none focus:border-white/50 transition-colors;
+  }
+
+  /* Section Title */
+  .section-title {
+    @apply font-display text-3xl md:text-4xl lg:text-5xl font-bold 
+           text-white uppercase tracking-wide;
+  }
+
+  /* Badge Styles */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full 
+           text-xs font-semibold uppercase tracking-wide;
+  }
+
+  .badge-new {
+    @apply bg-white text-dark-900;
+  }
+
+  .badge-sale {
+    @apply bg-red-500 text-white;
+  }
+
+  .badge-out {
+    @apply bg-dark-700 text-dark-300;
+  }
+}
+
+/* Utility Styles */
+@layer utilities {
+  /* Text Gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent 
+           bg-gradient-to-r from-white to-dark-400;
+  }
+
+  /* Glassmorphism */
+  .glass {
+    @apply bg-dark-900/80 backdrop-blur-md border border-dark-800/50;
+  }
+
+  /* Hide Scrollbar */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Line Clamp */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Aspect Ratios */
+  .aspect-product {
+    aspect-ratio: 3/4;
+  }
+
+  .aspect-category {
+    aspect-ratio: 4/5;
+  }
+}
+
+/* Animations */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite linear;
+  background: linear-gradient(
+    90deg,
+    #1a1a1a 0%,
+    #2a2a2a 50%,
+    #1a1a1a 100%
+  );
+  background-size: 200% 100%;
+}
+
+/* Loading Skeleton */
+.skeleton {
+  @apply animate-pulse bg-dark-800 rounded;
+}
+
+/* Page Transitions */
+.page-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms, transform 300ms;
+}
+
+.page-exit {
+  opacity: 1;
+}
+
+.page-exit-active {
+  opacity: 0;
+  transition: opacity 300ms;
+}
